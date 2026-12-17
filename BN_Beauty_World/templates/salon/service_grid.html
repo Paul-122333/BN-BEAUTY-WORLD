@@ -1,0 +1,21 @@
+<div class="service-grid">
+    {% for service in services %}
+    <article class="service-card">
+        {% if service.image %}
+        <img src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">
+        {% else %}
+        <div class="service-placeholder"><span>BN</span></div>
+        {% endif %}
+        <div class="service-card-copy">
+            <h4>{{ service.name }}</h4>
+            {% if service.description %}<p>{{ service.description|truncatewords:22 }}</p>{% endif %}
+            <div class="service-card-bottom">
+                <strong>UGX {{ service.price|floatformat:0 }}</strong>
+                <a href="#appointments">Enquire <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <p class="empty-services">{{ empty_text }}</p>
+    {% endfor %}
+</div>

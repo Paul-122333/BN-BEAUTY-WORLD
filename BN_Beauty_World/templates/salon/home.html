@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero-carousel" id="home-carousel" aria-label="Salon highlights">
+    {% for slide in slides %}
+    <article class="hero-slide {% if forloop.first %}is-active{% endif %}">
+        {% if slide.image %}
+        <img src="{{ slide.image.url }}" alt="{{ slide.title|default:'BN Beauty World salon service' }}" {% if not forloop.first %}loading="lazy"{% endif %}>
+        {% endif %}
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+            <span class="eyebrow">WELCOME TO BN BEAUTY WORLD</span>
+            {% if slide.title %}<h1>{{ slide.title }}</h1>{% else %}<h1>Beauty. Style. Elegance.</h1>{% endif %}
+            {% if slide.description %}<p>{{ slide.description }}</p>{% else %}<p>Discover a look that feels beautifully yours.</p>{% endif %}
+            {% if slide.button_text %}
+            <a class="button button-gold" href="{{ slide.button_url|default:'#appointments' }}">{{ slide.button_text }}</a>
+            {% else %}
+            <a class="button button-gold" href="#appointments">Book an appointment</a>
+            {% endif %}
+        </div>
+    </article>
+    {% empty %}
+    <article class="hero-slide is-active hero-fallback">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+            <span class="eyebrow">WELCOME TO BN BEAUTY WORLD</span>
+            <h1>Beauty. Style. Elegance.</h1>
+            <p>Your beauty, our passion. Explore professional hair, bridal and nail services.</p>
+            <a class="button button-gold" href="#appointments">Book an appointment</a>
+            <small class="admin-hint">Add promotional photographs in Django Admin to activate the homepage carousel.</small>
+        </div>
+    </article>
+    {% endfor %}
+
+    {% if slides|length > 1 %}
+    <button class="carousel-control previous" type="button" aria-label="Previous slide">‹</button>
+    <button class="carousel-control next" type="button" aria-label="Next slide">›</button>
+    <div class="carousel-indicators">
+        {% for slide in slides %}
+        <button type="button" class="carousel-indicator {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.counter0 }}" aria-label="Show slide {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+
+<section class="intro section-wrap">
+    <span class="eyebrow">YOUR LOCAL BEAUTY DESTINATION</span>
+    <h2>Feel confident. Look unforgettable.</h2>
+    <p>From everyday grooming to special-occasion beauty, discover services designed to help you look and feel your best.</p>
+    <p class="location-line">Find us in Nakifuma, Mukono District, opposite Kiyembe, Uganda.</p>
+</section>
+
+<section class="services-section section-wrap" id="services">
+    <div class="section-heading">
+        <span class="eyebrow">OUR SERVICES</span>
+        <h2>Find your signature style</h2>
+        <p>Explore our services and choose the look you love.</p>
+    </div>
+
+    <div class="service-category" id="mens-hair">
+        <div class="category-heading"><h3>Men's Haircuts</h3><span>01 / GROOMING</span></div>
+        {% include "salon/service_grid.html" with services=grouped_services.men empty_text="Men's haircut styles will be added soon." %}
+    </div>
+
+    <div class="service-category" id="womens-hair">
+        <div class="category-heading"><h3>Women's Hairstyles</h3><span>02 / HAIR</span></div>
+        {% include "salon/service_grid.html" with services=grouped_services.women empty_text="Women's hairstyles will be added soon." %}
+    </div>
+</section>
+
+<section class="bridal-band" id="bridal">
+    <div class="bridal-content">
+        <span class="eyebrow">FOR YOUR SPECIAL DAY</span>
+        <h2>Bridal beauty, beautifully remembered.</h2>
+        <p>Explore elegant bridal looks and wedding beauty services for your unforgettable celebration.</p>
+        <a class="button button-outline" href="#appointments">Enquire about bridal services</a>
+    </div>
+</section>
+
+<section class="section-wrap service-category standalone-category">
+    <div class="category-heading"><h3>Bridal Services</h3><span>03 / BRIDAL</span></div>
+    {% include "salon/service_grid.html" with services=grouped_services.bridal empty_text="Bridal packages and styles will be added soon." %}
+</section>
+
+<section class="nails-section section-wrap" id="nails">
+    <div class="section-heading">
+        <span class="eyebrow">THE FINISHING TOUCH</span>
+        <h2>Beautiful nails, your way.</h2>
+        <p>Discover nail designs and manicure services for every occasion.</p>
+    </div>
+    {% include "salon/service_grid.html" with services=grouped_services.nails empty_text="Nail designs will be added soon." %}
+</section>
+
+<section class="appointment-section" id="appointments">
+    <div class="appointment-layout section-wrap">
+        <div class="appointment-copy">
+            <span class="eyebrow">LET'S PLAN YOUR VISIT</span>
+            <h2>Make time for you.</h2>
+            <p>Send an appointment request. Our team will contact you to confirm availability and details.</p>
+            <div class="contact-detail"><span>LOCATION</span><strong>Nakifuma, Mukono District, opposite Kiyembe, Uganda</strong></div>
+        </div>
+        <form method="post" class="appointment-form">
+            {% csrf_token %}
+            <h3>Request an appointment</h3>
+            {{ appointment_form.non_field_errors }}
+            <div class="form-grid">
+                <label>Your name {{ appointment_form.customer_name }}{{ appointment_form.customer_name.errors }}</label>
+                <label>Phone number {{ appointment_form.phone }}{{ appointment_form.phone.errors }}</label>
+                <label>Email (optional) {{ appointment_form.email }}{{ appointment_form.email.errors }}</label>
+                <label>Choose a service {{ appointment_form.service }}{{ appointment_form.service.errors }}</label>
+                <label>Preferred date {{ appointment_form.requested_date }}{{ appointment_form.requested_date.errors }}</label>
+                <label>Preferred time {{ appointment_form.requested_time }}{{ appointment_form.requested_time.errors }}</label>
+                <label class="full-field">Additional message {{ appointment_form.message }}{{ appointment_form.message.errors }}</label>
+            </div>
+            <button class="button button-gold submit-button" type="submit">Send appointment request</button>
+            <small>Your request is not confirmed until the salon contacts you.</small>
+        </form>
+    </div>
+</section>
+{% endblock %}
