@@ -8,7 +8,11 @@ SECRET_KEY = os.environ.get(
     "django-insecure-change-this-key-before-public-deployment"
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
-ALLOWED_HOSTS = "*"
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "bn-beauty-world.onrender.com",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
